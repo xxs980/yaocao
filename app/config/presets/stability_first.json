@@ -1,0 +1,46 @@
+﻿{
+  "segments": {
+    "premium": {
+      "types": ["中华(软)","中华(硬)","和天下(硬)","黄鹤楼(1916)","南京(九五)","天子(软黄)"],
+      "strategy": {
+        "price_inversion_threshold": 0.08,
+        "inventory_pressure_threshold": 0.16,
+        "profit_weight": 1.35,
+        "base_floor": 0.72,
+        "base_cap": 1.10
+      },
+      "margin": {
+        "over_supply_penalty": 0.034,
+        "trend_weight": 0.054
+      }
+    },
+    "mid": {
+      "types": ["玉溪(软)","芙蓉王(硬)","黄鹤楼(软蓝)","苏烟(五星红中)","利群(阳光)","云烟(软珍品)","双喜(硬经典)","七匹狼(软红)"],
+      "strategy": {
+        "price_inversion_threshold": 0.14,
+        "inventory_pressure_threshold": 0.22,
+        "profit_weight": 1.08,
+        "base_floor": 0.78,
+        "base_cap": 1.14
+      },
+      "margin": {
+        "over_supply_penalty": 0.024,
+        "trend_weight": 0.044
+      }
+    },
+    "mass": {
+      "types": [],
+      "strategy": {
+        "price_inversion_threshold": 0.20,
+        "inventory_pressure_threshold": 0.27,
+        "profit_weight": 0.88,
+        "base_floor": 0.82,
+        "base_cap": 1.16
+      },
+      "margin": {
+        "over_supply_penalty": 0.018,
+        "trend_weight": 0.034
+      }
+    }
+  }
+}

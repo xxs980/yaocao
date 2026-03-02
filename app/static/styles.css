@@ -1,0 +1,119 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-0:#050814; --bg-1:#0c1430; --bg-2:#0f1d3f;
+  --panel:rgba(11,19,40,.72); --panel2:rgba(15,30,63,.82);
+  --line:rgba(103,208,255,.24); --line-strong:rgba(103,208,255,.62);
+  --txt:#d6f2ff; --muted:#87a7c0; --acc:#67d0ff; --acc2:#2effbf;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Rajdhani","Microsoft YaHei",sans-serif;color:var(--txt);background:radial-gradient(circle at 10% 10%,rgba(46,255,191,.12),transparent 30%),radial-gradient(circle at 90% 8%,rgba(103,208,255,.16),transparent 34%),linear-gradient(180deg,var(--bg-0),var(--bg-1) 45%,var(--bg-2));min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(96,173,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(96,173,255,.06) 1px,transparent 1px);background-size:32px 32px}
+.container{max-width:1380px;margin:0 auto;padding:22px 16px 56px;position:relative;z-index:1}
+.hero{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:16px;background:linear-gradient(135deg,rgba(8,18,38,.92),rgba(7,14,30,.88));box-shadow:0 18px 40px rgba(0,0,0,.38)}
+.hero h1{margin:0 0 6px;font-family:"Orbitron";font-size:1.7rem;letter-spacing:1px;color:#e6f8ff;text-shadow:0 0 18px rgba(103,208,255,.32)}
+.hero p{margin:0;color:var(--muted)}
+.tag{font-size:.58em;color:var(--acc2)}
+.hero-badges{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.badge{padding:4px 10px;border:1px solid var(--line-strong);border-radius:999px;font-size:.86rem;color:#d9fbff;background:rgba(9,29,55,.72)}
+.badge-dim{opacity:.72}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px;backdrop-filter:blur(7px);box-shadow:inset 0 1px 0 rgba(255,255,255,.03),0 10px 24px rgba(0,0,0,.35)}
+.panel h3{margin:0 0 10px;font-family:"Orbitron";font-size:1rem;color:var(--acc);letter-spacing:.8px}
+.controls .row{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;margin-bottom:10px}
+.field{min-width:220px}.field.grow{flex:1}
+label{display:block;margin-bottom:6px;color:#b4d8e9;font-weight:600}
+.flow-hint{margin:6px 0 0;color:#9dc2d8;font-size:.9rem}
+select,input[type="file"]{width:100%;border:1px solid rgba(103,208,255,.35);border-radius:10px;padding:8px 10px;color:var(--txt);background:rgba(7,16,31,.8)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.flow-actions{align-items:center}
+button{border:1px solid rgba(103,208,255,.45);border-radius:10px;padding:8px 13px;color:#ecfeff;cursor:pointer;background:linear-gradient(135deg,rgba(16,72,110,.95),rgba(10,116,128,.88));box-shadow:0 0 0 1px rgba(46,255,191,.1),0 8px 20px rgba(0,0,0,.35);transition:.15s}
+button:hover{transform:translateY(-1px);border-color:var(--line-strong);box-shadow:0 0 18px rgba(103,208,255,.3),0 10px 24px rgba(0,0,0,.4)}
+button:disabled{opacity:.64;cursor:not-allowed}
+.btn-primary{background:linear-gradient(135deg,rgba(34,112,168,.98),rgba(37,174,151,.92));font-weight:700;padding:10px 16px}
+.btn-ghost{background:linear-gradient(135deg,rgba(18,51,86,.82),rgba(12,84,112,.78))}
+.btn-muted{background:linear-gradient(135deg,rgba(62,66,96,.72),rgba(54,74,113,.72));border-color:rgba(125,140,190,.4)}
+.links a{margin-right:12px;color:var(--acc2);text-decoration:none;border-bottom:1px dashed rgba(46,255,191,.5)}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.kpi-card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.kpi-card h4{margin:0;color:#8ec7df;font-weight:600;letter-spacing:.4px}
+.kpi-val{margin-top:6px;font-family:"Orbitron";font-size:1.28rem;color:#e6fbff}
+.kpi-val.small{font-size:1rem;line-height:1.35;font-family:"Rajdhani"}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;border-bottom:1px solid rgba(103,208,255,.2);padding:8px 6px;vertical-align:top}
+th{font-family:"Orbitron";letter-spacing:.4px;color:#b9f0ff;background:rgba(12,35,60,.7);position:sticky;top:0}
+tr:hover td{background:rgba(103,208,255,.06)}
+.trace-list{display:grid;gap:8px;margin-top:10px}
+.trace-item{border:1px solid rgba(103,208,255,.25);background:rgba(13,26,52,.9);border-radius:10px;padding:10px}
+.trace-head{display:flex;justify-content:space-between;color:var(--muted);font-size:.86rem;margin-bottom:6px}
+.agent-final{margin-top:8px;padding:10px;border-radius:10px;border:1px solid rgba(46,255,191,.35);background:linear-gradient(135deg,rgba(13,41,52,.8),rgba(10,24,44,.85))}
+.muted{color:var(--muted)}
+.chart-canvas{width:100%;height:260px;display:block;border:1px solid rgba(103,208,255,.22);border-radius:10px;background:rgba(7,17,32,.65)}
+@media (max-width:1120px){.kpi-grid{grid-template-columns:repeat(2,1fr)}.stats-grid{grid-template-columns:1fr}.hero{flex-direction:column}}
+@media (max-width:640px){.kpi-grid{grid-template-columns:1fr}.hero h1{font-size:1.35rem}}
+
+.accordion-wrap {
+  display: grid;
+  gap: 10px;
+}
+
+.acc-item {
+  border: 1px solid rgba(103,208,255,.28);
+  border-radius: 10px;
+  background: rgba(10,22,44,.8);
+  overflow: hidden;
+}
+
+.acc-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(135deg, rgba(14,39,68,.9), rgba(9,24,46,.92));
+}
+
+.acc-summary::-webkit-details-marker {
+  display: none;
+}
+
+.acc-title {
+  font-weight: 700;
+  color: #d9fbff;
+}
+
+.acc-meta {
+  color: #8ec7df;
+  font-size: .9rem;
+}
+
+.acc-content {
+  padding: 8px 10px 10px;
+  border-top: 1px solid rgba(103,208,255,.2);
+}
+
+.acc-item[open] .acc-summary {
+  border-bottom: 1px solid rgba(46,255,191,.18);
+  box-shadow: inset 0 0 20px rgba(46,255,191,.06);
+}
+
+.history-text {
+  width: 100%;
+  min-height: 120px;
+  border: 1px solid rgba(103,208,255,.35);
+  border-radius: 10px;
+  padding: 10px;
+  color: var(--txt);
+  background: rgba(7,16,31,.8);
+  resize: vertical;
+  font-family: "Rajdhani","Microsoft YaHei",sans-serif;
+  line-height: 1.4;
+}
+
+.history-text:focus {
+  outline: 1px solid rgba(46,255,191,.5);
+  box-shadow: 0 0 0 2px rgba(46,255,191,.12);
+}

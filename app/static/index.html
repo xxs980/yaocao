@@ -1,0 +1,122 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>四川卷烟智能协同决策中台</title>
+    <link rel="stylesheet" href="/static/styles.css?v=20260302v9" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="hero">
+        <div>
+          <h1>四川卷烟智能协同决策中台 <span class="tag">UI v7</span></h1>
+          <p>目标：在稳价与库存安全约束下，实现毛利率最大化导向的周配额决策。</p>
+        </div>
+        <div class="hero-badges">
+          <span id="badgePreset" class="badge">预设: -</span>
+          <span id="badgeCollab" class="badge badge-dim">协同: 未运行</span>
+          <span id="badgeHealth" class="badge">服务: 在线</span>
+        </div>
+      </header>
+
+      <section class="panel controls">
+        <div class="row">
+          <div class="field">
+            <label for="presetSelect">策略预设</label>
+            <select id="presetSelect"></select>
+          </div>
+          <div class="actions"><button id="applyPresetBtn" class="btn-ghost">应用预设</button></div>
+        </div>
+
+        <div class="row">
+          <div class="field grow">
+            <label for="csvFile">上传历史CSV（30周）</label>
+            <input id="csvFile" type="file" accept=".csv" />
+            <p class="flow-hint">推荐顺序：一键全流程；或按 1→2→3 分步执行。</p>
+          </div>
+          <div class="actions flow-actions">
+            <button id="fullflowBtn" class="btn-primary">一键全流程</button>
+            <button id="runBtn" class="btn-ghost">1) 生成建议</button>
+            <button id="reportBtn" class="btn-ghost">2) 执行报告</button>
+            <button id="collabBtn" class="btn-ghost">3) 智能体协同</button>
+            <button id="fabricateBtn" class="btn-muted">虚构数据演练</button>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field grow">
+            <label for="historyText">或直接粘贴历史文本（支持键值、表格行、JSON）</label>
+            <textarea id="historyText" class="history-text" placeholder="示例: 第30周, 地市:成都, 区县:锦江区, 品规:中华(硬), 配额:1200, 销量:1130, 毛利率:12.5%, 库存:260, 零售价:45, 批发价:41"></textarea>
+            <p class="flow-hint">当上传了 CSV 时默认优先使用 CSV；未上传 CSV 时会自动使用文本输入。</p>
+          </div>
+          <div class="actions flow-actions">
+            <button id="parseTextBtn" class="btn-ghost">文本解析预览</button>
+          </div>
+        </div>
+
+        <div class="links">
+          <a href="/static/template.csv" download>模板CSV</a>
+          <a href="/static/sample_data.csv" download>示例数据</a>
+        </div>
+      </section>
+
+      <section class="kpi-grid">
+        <article class="kpi-card"><h4>配额变化</h4><div id="kpiQuota" class="kpi-val">-</div></article>
+        <article class="kpi-card"><h4>毛利变化</h4><div id="kpiProfit" class="kpi-val">-</div></article>
+        <article class="kpi-card"><h4>动作分布</h4><div id="kpiAction" class="kpi-val small">-</div></article>
+        <article class="kpi-card"><h4>协同状态</h4><div id="kpiCollab" class="kpi-val small">未运行</div></article>
+      </section>
+
+      <section class="stats-grid">
+        <article class="panel stat-card">
+          <h3>策略摘要</h3>
+          <div id="summary"></div>
+        </article>
+        <article class="panel stat-card">
+          <h3>执行报告</h3>
+          <div id="reportBox" class="muted">尚未生成</div>
+        </article>
+      </section>
+
+      <section class="stats-grid">
+        <article class="panel stat-card">
+          <h3>地市变化趋势图（折线）</h3>
+          <canvas id="cityTrendChart" class="chart-canvas" width="640" height="260"></canvas>
+        </article>
+        <article class="panel stat-card">
+          <h3>品规毛利贡献图（柱状）</h3>
+          <canvas id="skuBarChart" class="chart-canvas" width="640" height="260"></canvas>
+        </article>
+      </section>
+
+      <section class="stats-grid">
+        <article class="panel stat-card">
+          <h3>地市预览</h3>
+          <div class="table-wrap">
+            <table id="cityPreviewTable"><thead><tr><th>地市</th><th>动作</th><th>毛利变化%</th><th>配额变化%</th></tr></thead><tbody></tbody></table>
+          </div>
+        </article>
+        <article class="panel stat-card">
+          <h3>品规预览</h3>
+          <div class="table-wrap">
+            <table id="skuPreviewTable"><thead><tr><th>品规</th><th>毛利增量</th><th>毛利变化%</th><th>配额变化%</th></tr></thead><tbody></tbody></table>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h3>智能体协同过程</h3>
+        <div id="agentDefs" class="muted">尚未运行</div>
+        <div id="agentFinal" class="agent-final muted">尚未形成协同策略</div>
+        <div id="agentTrace" class="trace-list"></div>
+      </section>
+
+      <section class="panel">
+        <h3>详细建议</h3>
+        <div id="detailAccordion" class="accordion-wrap muted">尚未生成建议</div>
+      </section>
+    </main>
+    <script src="/static/app.js?v=20260302v9"></script>
+  </body>
+</html>
